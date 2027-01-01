@@ -29,11 +29,11 @@ class ChoiceInline(admin.StackedInline):
 
 class QuestionAdmin(admin.ModelAdmin):
     inlines = [ChoiceInline]
-    search_fields = ["course"]
+    search_fields = ["course__name"]
 
 class SubmissionAdmin(admin.ModelAdmin):
-    list_filter = ["sub_date"]
-    search_fields = ["enrollment"]
+    list_filter = ["enrollment__user__username", "enrollment__course__name","sub_date"]
+    search_fields = ["enrollment__user__username", "enrollment__course__name"]
 
 # <HINT> Register Question and Choice models here
 
