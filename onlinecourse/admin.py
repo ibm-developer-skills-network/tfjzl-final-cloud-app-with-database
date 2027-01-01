@@ -10,9 +10,14 @@ class LessonInline(admin.StackedInline):
     extra = 5
 
 
+class QuestionInLine(admin.StackedInline):
+    model = Question
+    extra = 3
+
+
 # Register your models here.
 class CourseAdmin(admin.ModelAdmin):
-    inlines = [LessonInline]
+    inlines = [LessonInline, QuestionInLine]
     list_display = ('name', 'pub_date')
     list_filter = ['pub_date']
     search_fields = ['name', 'description']
