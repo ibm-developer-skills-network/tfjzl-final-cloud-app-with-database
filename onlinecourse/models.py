@@ -98,6 +98,38 @@ class Enrollment(models.Model):
 # One enrollment could have multiple submission
 # One submission could have multiple choices
 # One choice could belong to multiple submissions
-#class Submission(models.Model):
-#    enrollment = models.ForeignKey(Enrollment, on_delete=models.CASCADE)
-#    choices = models.ManyToManyField(Choice)
+
+class Question(models.Model):
+    content = models.TextField()
+    grade = models.PositiveIntegerField()
+
+    course = models.ForeignKey(
+        to=Course,
+        on_delete=models.CASCADE,
+        related_name="questions"
+    )
+
+    def __str__(self) -> str:
+        return f"Question: {self.content}"
+
+    def is_get_score(self, selected_ids) -> bool:
+        answers = self.choices.filter(is_correct=True).count()
+        seletected_answers = self.choices.filter(is_correct=True, id__in=selected_ids).count()
+        
+        return True if (answers == seletected_answers) else False
+
+
+class Choice(models.Model):
+    content = models.TextField()
+    is_correct = models.BooleanField(default=False)
+
+    question = models.ForeignKey(
+        to=Question,
+        on_delete=models.CASCADE,
+        related_name="choices"
+    )
+
+
+class Submission(models.Model):
+   enrollment = models.ForeignKey(Enrollment, on_delete=models.CASCADE)
+   choices = models.ManyToManyField(Choice)
